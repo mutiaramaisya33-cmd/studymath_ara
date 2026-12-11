@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>studyara_ — Pahami Grafik & Fungsi Tanpa Pusing</title>
+
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GeoGebra Official Deployment Script -->
+  <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF7F5',
+            plum: '#2D1E2F',
+            plumLight: '#5A465C',
+            gold: '#F4C95D',
+            goldHover: '#EBB83D',
+            peach: '#FCE4D8',
+            lavender: '#E6DCF5',
+            softBlue: '#DCEEF8',
+            pastelYellow: '#FDEAB6',
+          },
+          boxShadow: {
+            soft: '0 12px 32px -8px rgba(45, 30, 47, 0.06)',
+            card: '0 8px 24px -4px rgba(45, 30, 47, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F5;
+      color: #2D1E2F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Custom Pastel Gradients matching Lumaform / studyara_ reference */
+    .hero-gradient {
+      background: linear-gradient(125deg, #FCE4D8 0%, #F5E6EC 45%, #E6DCF5 100%);
+    }
+
+    .footer-gradient {
+      background: linear-gradient(125deg, #FCE4D8 0%, #F4E8F5 55%, #DCEEF8 100%);
+    }
+
+    /* Clean HTML Fraction Styling without Dollar Signs */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.92em;
+    }
+    .math-frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .math-frac > span:last-child {
+      padding: 2px 4px 0;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #E6DCF5;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2D1E2F;
+      border: 3px solid #F4C95D;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Floating animation for 3D clay desk elements */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DFD5DF;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/40 selection:text-plum">
+
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-cream/85 backdrop-blur-md border-b border-plum/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group shrink-0">
+        <!-- Minimalist Geometric Logo SVG -->
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-peach via-pastelYellow to-lavender flex items-center justify-center shadow-sm border border-plum/10 group-hover:rotate-6 transition-transform">
+          <svg class="w-5 h-5 text-plum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 18C7 18 8 6 12 6C16 6 17 18 20 18" />
+            <line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="2 3" />
+          </svg>
+        </div>
+        <span class="font-display font-extrabold text-xl tracking-tight text-plum relative">
+          studyara<span class="text-amber-500">_</span>
+          <span class="absolute -bottom-1 left-0 w-full h-1 rounded-full bg-gold/60 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-plumLight">
+        <!-- Materi Dropdown -->
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-plum py-2 transition-colors">
+            Materi
+            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform group-hover:rotate-180"></i>
+          </button>
+          <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <div class="bg-white rounded-3xl shadow-soft border border-plum/5 p-2 space-y-1">
+              <button onclick="openMaterialModal('linier')" class="w-full text-left px-4 py-3 rounded-2xl hover:bg-peach/40 transition flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-peach flex items-center justify-center text-plum font-bold text-xs shrink-0">f(x)</span>
+                <div>
+                  <p class="text-sm font-bold text-plum">Fungsi Linier</p>
+                  <p class="text-xs text-plumLight">Gradien, titik potong & garis</p>
+                </div>
+              </button>
+              <button onclick="openMaterialModal('kuadrat')" class="w-full text-left px-4 py-3 rounded-2xl hover:bg-lavender/50 transition flex items-start gap-3">
+                <span class="w-8 h-8 rounded-xl bg-lavender flex items-center justify-center text-plum font-bold text-xs shrink-0">x²</span>
+                <div>
+                  <p class="text-sm font-bold text-plum">Fungsi Kuadrat</p>
+                  <p class="text-xs text-plumLight">Parabola, puncak & diskriminan</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#lab-grafik" class="hover:text-plum transition-colors">Lab Grafik</a>
+        <a href="#tanya-soal" class="hover:text-plum transition-colors">Tanya Soal (AI)</a>
+        <a href="#latihan-soal" class="hover:text-plum transition-colors">Latihan Soal</a>
+        <a href="#progres-belajar" class="hover:text-plum transition-colors">Progres</a>
+      </nav>
+
+      <!-- Compact Progress Indicator + CTA + Mobile Menu Trigger -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Navbar Progress Pill -->
+        <a href="#progres-belajar" title="Lihat Progres Belajar" class="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white border border-plum/10 hover:border-plum/25 shadow-sm transition group">
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-extrabold text-plum leading-none mb-1">
+              <span class="hidden sm:inline text-plumLight">Progres</span>
+              <span id="navProgressPercent" class="text-plum">0%</span>
+            </div>
+            <div class="w-14 sm:w-20 h-1.5 bg-cream rounded-full overflow-hidden border border-plum/5">
+              <div id="navProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </a>
+
+        <a href="#materi" class="hidden sm:inline-block px-5 py-2.5 rounded-full bg-gold hover:bg-goldHover text-plum font-bold text-sm shadow-sm transition-all active:scale-95">
+          Mulai Belajar
+        </a>
+        <button id="mobileMenuBtn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-2xl bg-white border border-plum/10 text-plum">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-plum/10 px-6 py-4 space-y-3">
+      <button onclick="openMaterialModal('linier'); toggleMobileMenu();" class="block w-full text-left py-2 font-semibold text-plum">Materi: Fungsi Linier</button>
+      <button onclick="openMaterialModal('kuadrat'); toggleMobileMenu();" class="block w-full text-left py-2 font-semibold text-plum">Materi: Fungsi Kuadrat</button>
+      <a href="#lab-grafik" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-plumLight">Lab Grafik GeoGebra</a>
+      <a href="#tanya-soal" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-plumLight">Tanya Soal (AI)</a>
+      <a href="#latihan-soal" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-plumLight">Latihan Soal</a>
+      <a href="#progres-belajar" onclick="toggleMobileMenu()" class="block py-2 font-semibold text-plum">Progres Belajar Saya</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
+    <div class="hero-gradient rounded-[2.25rem] p-6 sm:p-10 lg:p-14 shadow-soft border border-white/60 relative overflow-hidden">
+      <!-- Soft organic decorative blobs -->
+      <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-pastelYellow/50 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 left-1/3 w-72 h-72 rounded-full bg-softBlue/60 blur-2xl pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+        <!-- Left Content -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-sm border border-plum/5 text-xs font-bold text-plum shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            Belajar Matematika Visual & Interaktif
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-plum leading-[1.12] tracking-tight">
+            Pahami grafik dan fungsi tanpa pusing.
+          </h1>
+
+          <p class="text-base sm:text-lg text-plumLight leading-relaxed max-w-xl">
+            Platform belajar interaktif untuk menguasai <strong>Fungsi Linier</strong> dan <strong>Kuadrat</strong> lengkap dengan simulasi GeoGebra, latihan soal bertingkat, pelacakan progres belajar, serta asisten AI penjelas soal.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#materi" class="px-7 py-3.5 rounded-full bg-gold hover:bg-goldHover text-plum font-bold text-sm sm:text-base shadow-sm transition-all hover:-translate-y-0.5">
+              Eksplorasi Materi
+            </a>
+            <a href="#tanya-soal" class="px-6 py-3.5 rounded-full bg-white/80 hover:bg-white text-plum font-bold text-sm sm:text-base border border-plum/10 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+              Coba Tanya Soal
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Visual: Modern Tablet Mockup + 3D Clay Desk Accents -->
+        <div class="lg:col-span-6 relative flex justify-center">
+          <div class="relative w-full max-w-md animate-float">
+            <!-- Decorative 3D Ruler & Pencil (SVG Clay Style) -->
+            <div class="hidden sm:flex absolute -left-7 top-10 z-20 w-14 h-24 rounded-2xl bg-gradient-to-b from-[#F9D89C] to-[#E8B86B] shadow-md border border-white/60 flex-col justify-between p-2 -rotate-12">
+              <div class="w-4 h-0.5 bg-plum/40"></div>
+              <div class="w-6 h-0.5 bg-plum/40"></div>
+              <div class="w-4 h-0.5 bg-plum/40"></div>
+              <div class="w-6 h-0.5 bg-plum/40"></div>
+              <div class="w-4 h-0.5 bg-plum/40"></div>
+            </div>
+
+            <!-- Decorative 3D Plant Pot on Bottom Right -->
+            <div class="hidden sm:block absolute -right-5 -bottom-4 z-20">
+              <svg class="w-20 h-24 drop-shadow-md" viewBox="0 0 80 96" fill="none">
+                <ellipse cx="40" cy="40" rx="10" ry="22" transform="rotate(-25 40 40)" fill="#8BB87A"/>
+                <ellipse cx="48" cy="42" rx="9" ry="20" transform="rotate(25 48 42)" fill="#73A163"/>
+                <ellipse cx="42" cy="34" rx="8" ry="18" fill="#9EC98D"/>
+                <rect x="24" y="54" width="36" height="34" rx="10" fill="#EAD7CC"/>
+                <rect x="24" y="54" width="36" height="8" rx="4" fill="#DFC6B8"/>
+              </svg>
+            </div>
+
+            <!-- Tablet Frame -->
+            <div class="bg-[#2D1E2F] p-3.5 rounded-[2rem] shadow-2xl border-4 border-white/80">
+              <div class="bg-white rounded-[1.5rem] p-5 overflow-hidden">
+                <!-- Tablet Top Bar -->
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-300"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-300"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300"></span>
+                  </div>
+                  <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-lavender/60 text-plum">
+                    f(x) = x² &minus; 2x &minus; 3
+                  </span>
+                </div>
+
+                <!-- Interactive SVG Parabola Preview inside Tablet -->
+                <div class="bg-cream rounded-2xl p-3 border border-plum/5 relative">
+                  <svg viewBox="0 0 300 185" class="w-full h-auto">
+                    <!-- Grid lines -->
+                    <g stroke="#E8DFE8" stroke-width="1">
+                      <line x1="0" y1="35" x2="300" y2="35" />
+                      <line x1="0" y1="70" x2="300" y2="70" />
+                      <line x1="0" y1="140" x2="300" y2="140" />
+                      <line x1="75" y1="0" x2="75" y2="185" />
+                      <line x1="225" y1="0" x2="225" y2="185" />
+                    </g>
+                    <!-- Axes -->
+                    <line x1="15" y1="105" x2="285" y2="105" stroke="#2D1E2F" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="150" y1="10" x2="150" y2="175" stroke="#2D1E2F" stroke-width="1.8" stroke-linecap="round" />
+                    <!-- Axis of symmetry -->
+                    <line x1="175" y1="15" x2="175" y2="170" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="4 4" />
+                    <!-- Linear Line -->
+                    <line x1="40" y1="155" x2="260" y2="35" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Quadratic Parabola Curve -->
+                    <path d="M 75 15 Q 175 235 275 15" fill="none" stroke="#EC8B7E" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Vertex Dot -->
+                    <circle cx="175" cy="125" r="5.5" fill="#F4C95D" stroke="#2D1E2F" stroke-width="2" />
+                    <!-- Label pill -->
+                    <rect x="184" y="128" width="84" height="22" rx="11" fill="#2D1E2F" />
+                    <text x="226" y="142" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">Puncak (1, -4)</text>
+                  </svg>
+                </div>
+
+                <!-- Mini Metrics inside Tablet -->
+                <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+                  <div class="bg-peach/50 rounded-xl py-2 px-1">
+                    <p class="text-[10px] text-plumLight font-semibold">Sumbu Simetri</p>
+                    <p class="text-xs font-extrabold text-plum">x = 1</p>
+                  </div>
+                  <div class="bg-lavender/60 rounded-xl py-2 px-1">
+                    <p class="text-[10px] text-plumLight font-semibold">Diskriminan</p>
+                    <p class="text-xs font-extrabold text-plum">D = 16 &gt; 0</p>
+                  </div>
+                  <div class="bg-pastelYellow/70 rounded-xl py-2 px-1">
+                    <p class="text-[10px] text-plumLight font-semibold">Titik Potong Y</p>
+                    <p class="text-xs font-extrabold text-plum">(0, &minus;3)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. APA YANG BISA DIPELAJARI ==================== -->
+  <section id="materi" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-plum tracking-tight">Apa yang Bisa Dipelajari</h2>
+      <p class="text-plumLight mt-2.5 text-sm sm:text-base">
+        Klik pada setiap kartu untuk membuka ringkasan konsep lengkap, rumus penting, dan contoh penerapannya.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1: Fungsi Linier (Pink Pastel) -->
+      <div onclick="openMaterialModal('linier')" class="cursor-pointer group bg-[#FCE6E6] hover:bg-[#FADADA] rounded-[2rem] p-7 text-center transition-all duration-300 hover:-translate-y-1.5 shadow-card border border-white/70 flex flex-col justify-between relative">
+        <span id="badgeDoneLinier" class="hidden absolute top-4 right-4 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-sm">
+          ✓ Selesai
+        </span>
+        <div>
+          <!-- 3D Clay Style Icon -->
+          <div class="w-20 h-20 mx-auto mb-5 rounded-3xl bg-white/70 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="6" width="36" height="36" rx="10" fill="#FAD2D2" />
+              <path d="M12 34L22 25L28 28L36 14" stroke="#E06D6D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="36" cy="14" r="4" fill="#F4C95D" stroke="#2D1E2F" stroke-width="2" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-plum mb-2">Fungsi Linier</h3>
+          <p class="text-sm text-plumLight leading-relaxed mb-4">
+            Pelajari konsep kemiringan garis (gradien <em>m</em>), titik potong sumbu-<em>x</em> dan <em>y</em>, serta menyusun persamaan garis lurus.
+          </p>
+        </div>
+        <div class="pt-3 border-t border-plum/10">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-white/80 text-plum font-bold text-sm mb-3">
+            f(x) = mx + c
+          </div>
+          <p class="text-xs font-bold text-plum flex items-center justify-center gap-1 group-hover:gap-2 transition-all">
+            Baca Materi Lengkap <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Fungsi Kuadrat (Lavender Pastel) -->
+      <div onclick="openMaterialModal('kuadrat')" class="cursor-pointer group bg-lavender hover:bg-[#DDD0F2] rounded-[2rem] p-7 text-center transition-all duration-300 hover:-translate-y-1.5 shadow-card border border-white/70 flex flex-col justify-between relative">
+        <span id="badgeDoneKuadrat" class="hidden absolute top-4 right-4 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-sm">
+          ✓ Selesai
+        </span>
+        <div>
+          <div class="w-20 h-20 mx-auto mb-5 rounded-3xl bg-white/70 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="6" width="36" height="36" rx="10" fill="#D5C4F0" />
+              <path d="M12 14C15 36 33 36 36 14" stroke="#7E5BEF" stroke-width="4" stroke-linecap="round" />
+              <circle cx="24" cy="30.5" r="4" fill="#F4C95D" stroke="#2D1E2F" stroke-width="2" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-plum mb-2">Fungsi Kuadrat</h3>
+          <p class="text-sm text-plumLight leading-relaxed mb-4">
+            Kuasai bentuk kurva parabola, menentukan titik puncak (ekstrem), sumbu simetri, serta analisis nilai diskriminan (<em>D</em>).
+          </p>
+        </div>
+        <div class="pt-3 border-t border-plum/10">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-white/80 text-plum font-bold text-sm mb-3">
+            f(x) = ax² + bx + c
+          </div>
+          <p class="text-xs font-bold text-plum flex items-center justify-center gap-1 group-hover:gap-2 transition-all">
+            Baca Materi Lengkap <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3: Lab Grafik GeoGebra (Yellow Pastel) -->
+      <a href="#lab-grafik" class="group bg-pastelYellow hover:bg-[#FCE29C] rounded-[2rem] p-7 text-center transition-all duration-300 hover:-translate-y-1.5 shadow-card border border-white/70 flex flex-col justify-between relative">
+        <span id="badgeDoneLab" class="hidden absolute top-4 right-4 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shadow-sm">
+          ✓ Selesai
+        </span>
+        <div>
+          <div class="w-20 h-20 mx-auto mb-5 rounded-3xl bg-white/70 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="6" width="36" height="36" rx="10" fill="#F9DC8B" />
+              <line x1="12" y1="24" x2="36" y2="24" stroke="#2D1E2F" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="24" y1="12" x2="24" y2="36" stroke="#2D1E2F" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="30" cy="18" r="4" fill="#60A5FA" />
+              <circle cx="18" cy="30" r="4" fill="#EC8B7E" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-plum mb-2">Lab Grafik GeoGebra</h3>
+          <p class="text-sm text-plumLight leading-relaxed mb-4">
+            Eksplorasi visual secara <em>real-time</em> untuk melihat bagaimana perubahan koefisien menggeser dan mengubah bentuk grafik.
+          </p>
+        </div>
+        <div class="pt-3 border-t border-plum/10">
+          <div class="inline-block px-4 py-1.5 rounded-full bg-white/80 text-plum font-bold text-sm mb-3">
+            Simulasi Interaktif
+          </div>
+          <p class="text-xs font-bold text-plum flex items-center justify-center gap-1 group-hover:gap-2 transition-all">
+            Buka Lab Grafik <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+          </p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 4. LAB GRAFIK INTERAKTIF (GEOGEBRA) ==================== -->
+  <section id="lab-grafik" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-[2.25rem] p-6 sm:p-8 lg:p-10 shadow-soft border border-plum/5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="px-3.5 py-1 rounded-full bg-softBlue text-plum font-bold text-xs">Eksplorasi Visual</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-plum mt-2">Lab Grafik Interaktif (GeoGebra)</h2>
+          <p class="text-sm text-plumLight mt-1">
+            Geser <em>slider</em> atau ketik angka bebas pada panel kiri untuk mengamati perubahan grafik dan titik puncaknya secara langsung.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-plumLight bg-cream px-4 py-2 rounded-2xl border border-plum/5">
+          <span id="ggbStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="ggbStatusText">Memuat GeoGebra...</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Control Panel -->
+        <div class="lg:col-span-4 bg-cream rounded-3xl p-5 border border-plum/5 space-y-5">
+          <!-- Mode Switcher -->
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider text-plumLight block mb-2">Pilih Jenis Fungsi</label>
+            <div class="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-2xl border border-plum/5">
+              <button id="btnModeLinier" onclick="setGraphMode('linier')" class="py-2 px-3 rounded-xl text-xs font-bold bg-gold text-plum shadow-sm transition">
+                Linier (mx + c)
+              </button>
+              <button id="btnModeKuadrat" onclick="setGraphMode('kuadrat')" class="py-2 px-3 rounded-xl text-xs font-bold text-plumLight hover:text-plum transition">
+                Kuadrat (ax² + bx + c)
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Equation Display -->
+          <div class="bg-white rounded-2xl p-4 border border-plum/5 text-center">
+            <p class="text-[11px] font-semibold text-plumLight mb-1">Persamaan Aktif:</p>
+            <p id="activeFormulaDisplay" class="text-lg font-extrabold text-plum">f(x) = 2x + 1</p>
+            <p id="activeInsightDisplay" class="text-xs text-plumLight mt-1.5">Gradien positif: garis naik dari kiri ke kanan.</p>
+          </div>
+
+          <!-- Interactive Sliders + Free Number Inputs -->
+          <div id="slidersContainer" class="space-y-4">
+            <!-- Slider & Input A -->
+            <div id="sliderAGroup" class="hidden">
+              <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1.5">
+                <span>Koefisien <em>a</em> (Kelengkungan)</span>
+                <input type="number" id="numA" step="any" value="1" aria-label="Nilai koefisien a" class="w-24 px-2.5 py-1 rounded-xl bg-lavender/70 border border-plum/15 text-plum font-extrabold text-right focus:outline-none focus:ring-2 focus:ring-plum/30" oninput="syncFromNumberInput('A', true)" />
+              </div>
+              <input type="range" id="inputA" min="-5" max="5" step="0.5" value="1" class="w-full" oninput="syncFromSlider('A', true)" />
+            </div>
+
+            <!-- Slider & Input M / B -->
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1.5">
+                <span id="labelB">Gradien <em>m</em> (Kemiringan)</span>
+                <input type="number" id="numB" step="any" value="2" aria-label="Nilai koefisien b atau m" class="w-24 px-2.5 py-1 rounded-xl bg-peach/80 border border-plum/15 text-plum font-extrabold text-right focus:outline-none focus:ring-2 focus:ring-plum/30" oninput="syncFromNumberInput('B', true)" />
+              </div>
+              <input type="range" id="inputB" min="-10" max="10" step="0.5" value="2" class="w-full" oninput="syncFromSlider('B', true)" />
+            </div>
+
+            <!-- Slider & Input C -->
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-bold mb-1.5">
+                <span>Konstanta <em>c</em> (Titik Potong Y)</span>
+                <input type="number" id="numC" step="any" value="1" aria-label="Nilai konstanta c" class="w-24 px-2.5 py-1 rounded-xl bg-pastelYellow border border-plum/15 text-plum font-extrabold text-right focus:outline-none focus:ring-2 focus:ring-plum/30" oninput="syncFromNumberInput('C', true)" />
+              </div>
+              <input type="range" id="inputC" min="-10" max="10" step="0.5" value="1" class="w-full" oninput="syncFromSlider('C', true)" />
+            </div>
+            <p class="text-[11px] text-plumLight italic">*Ketik angka berapapun (negatif, desimal, atau angka besar) langsung di kotak nilai di atas.</p>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="pt-2 border-t border-plum/10 space-y-2">
+            <p class="text-xs font-bold text-plumLight">Preset Eksplorasi Cepat:</p>
+            <button onclick="applyPreset('gradien')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-softBlue/70 hover:bg-softBlue text-plum text-xs font-bold transition flex items-center justify-between">
+              <span>1. Lihat Efek Gradien <em>m</em> Negatif</span>
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="applyPreset('puncak')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-lavender/70 hover:bg-lavender text-plum text-xs font-bold transition flex items-center justify-between">
+              <span>2. Geser Titik Puncak Parabola</span>
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="applyPreset('perpotongan')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-peach/70 hover:bg-peach text-plum text-xs font-bold transition flex items-center justify-between">
+              <span>3. Perpotongan Garis & Parabola</span>
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right GeoGebra Applet + Smart Canvas Fallback + Vertex Step-by-Step Panel -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="w-full h-[430px] rounded-3xl overflow-hidden border-2 border-plum/10 bg-cream relative shadow-inner">
+            <!-- GeoGebra Container -->
+            <div id="ggb-element" class="w-full h-full"></div>
+
+            <!-- Fallback Interactive HTML5 Canvas Plotter -->
+            <div id="fallbackCanvasWrapper" class="hidden w-full h-full flex flex-col">
+              <div class="bg-white/90 px-4 py-2 border-b border-plum/10 flex items-center justify-between text-xs">
+                <span class="font-bold text-plum">Plotter Grafik Interaktif studyara_</span>
+                <span id="canvasRangeBadge" class="text-plumLight font-semibold">Skala Otomatis</span>
+              </div>
+              <canvas id="fallbackGraphCanvas" class="w-full flex-1 bg-white"></canvas>
+            </div>
+          </div>
+
+          <!-- Real-Time Vertex (Titik Puncak) Calculation & Explanation Card -->
+          <div id="vertexExplanationPanel" class="hidden bg-gradient-to-br from-cream via-white to-lavender/35 rounded-3xl p-5 sm:p-6 border border-plum/10 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-pastelYellow flex items-center justify-center text-plum font-extrabold shadow-sm">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-plum">Cara & Langkah Mencari Titik Puncak</h3>
+                  <p class="text-xs text-plumLight">Perhitungan otomatis menyesuaikan koefisien <em>a</em>, <em>b</em>, dan <em>c</em> yang kamu masukkan</p>
+                </div>
+              </div>
+              <span id="vertexTypeBadge" class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                Titik Balik Minimum
+              </span>
+            </div>
+
+            <div id="vertexStepsContent" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div id="vertexSummaryBox" class="bg-white rounded-2xl p-4 border border-plum/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. AI PENJELAS SOAL (TEKS) ==================== -->
+  <section id="tanya-soal" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-gradient-to-br from-white via-[#FBF7FC] to-lavender/35 rounded-[2.25rem] p-6 sm:p-10 shadow-soft border border-plum/5">
+      <div class="max-w-2xl mb-8">
+        <span class="px-3.5 py-1 rounded-full bg-lavender text-plum font-bold text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Math Solver
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-plum mt-2">Tanya Soal & Dapatkan Penjelasan</h2>
+        <p class="text-sm text-plumLight mt-1">
+          Ketik soal matematika kamu atau pilih contoh pertanyaan di bawah. AI <strong>studyara_</strong> akan membedah penyelesaiannya langkah demi langkah beserta grafiknya.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Text Input & Quick Sample Questions -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Manual Text Input Box -->
+          <div class="bg-white/90 rounded-3xl p-5 sm:p-6 border border-plum/10 shadow-card space-y-3">
+            <label for="manualProblemInput" class="text-xs font-extrabold uppercase tracking-wider text-plum flex items-center gap-1.5">
+              <i data-lucide="pen-line" class="w-4 h-4 text-amber-600"></i>
+              Masukkan Pertanyaan Soal
+            </label>
+            <textarea
+              id="manualProblemInput"
+              rows="4"
+              placeholder="Contoh: Tentukan titik puncak dan pembuat nol dari f(x) = x² - 4x + 3"
+              class="w-full px-4 py-3 rounded-2xl bg-cream border border-plum/10 text-xs sm:text-sm font-medium text-plum focus:outline-none focus:border-plum resize-none"
+            ></textarea>
+            <button onclick="solveManualProblem()" class="w-full py-3 rounded-full bg-gold hover:bg-goldHover text-plum text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              Analisis & Jelaskan Soal
+            </button>
+          </div>
+
+          <!-- Sample Problem Quick Triggers -->
+          <div class="bg-white/75 rounded-3xl p-5 border border-plum/5 space-y-2.5">
+            <p class="text-xs font-bold text-plumLight">Atau coba contoh soal cepat:</p>
+            <div class="space-y-2">
+              <button onclick="loadSampleProblem('kuadrat')" class="w-full px-4 py-3 rounded-2xl bg-lavender/60 hover:bg-lavender text-left text-xs font-bold text-plum transition flex items-center justify-between">
+                <span>Soal Parabola: f(x) = x² &minus; 4x + 3</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+              </button>
+              <button onclick="loadSampleProblem('linier')" class="w-full px-4 py-3 rounded-2xl bg-peach/60 hover:bg-peach text-left text-xs font-bold text-plum transition flex items-center justify-between">
+                <span>Soal Garis Lurus: Titik (1, 3), m = 2</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: AI Step-by-Step Solution Output -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-plum/10 shadow-card min-h-[370px] flex flex-col justify-between">
+          <!-- Loading State -->
+          <div id="aiLoadingState" class="hidden my-auto text-center py-12 space-y-3">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-pastelYellow flex items-center justify-center animate-bounce">
+              <i data-lucide="cpu" class="w-6 h-6 text-plum"></i>
+            </div>
+            <p class="text-sm font-extrabold text-plum">AI sedang menganalisis soal & menyusun langkah...</p>
+            <p class="text-xs text-plumLight">Menghitung variabel dan menyiapkan visualisasi grafik</p>
+          </div>
+
+          <!-- Result Content -->
+          <div id="aiResultContent" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-plum/10">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Hasil Analisis AI</span>
+                <h3 id="aiDetectedTitle" class="text-base sm:text-lg font-extrabold text-plum mt-0.5">
+                  Soal: Tentukan titik puncak &amp; pembuat nol dari f(x) = x² &minus; 4x + 3
+                </h3>
+              </div>
+              <span id="aiConceptBadge" class="px-3 py-1 rounded-full bg-lavender text-plum text-xs font-bold">
+                Konsep: Fungsi Kuadrat
+              </span>
+            </div>
+
+            <!-- 1. Langkah Penyelesaian Bertahap -->
+            <div class="space-y-2.5">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-plumLight flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-gold text-plum inline-flex items-center justify-center text-[11px]">1</span>
+                Langkah Penyelesaian Bertahap
+              </h4>
+              <div id="aiStepsList" class="space-y-2.5 text-xs sm:text-sm text-plum bg-cream rounded-2xl p-4 border border-plum/5 leading-relaxed">
+                <p><strong>Langkah 1 (Identifikasi Koefisien):</strong> Dari f(x) = x² &minus; 4x + 3, diperoleh a = 1, b = &minus;4, dan c = 3.</p>
+                <p><strong>Langkah 2 (Sumbu Simetri x<sub>p</sub>):</strong> Gunakan rumus x<sub>p</sub> = &minus;<span class="math-frac"><span>b</span><span>2a</span></span> = &minus;<span class="math-frac"><span>&minus;4</span><span>2(1)</span></span> = 2.</p>
+                <p><strong>Langkah 3 (Nilai Optimum y<sub>p</sub>):</strong> Substitusikan x = 2 &rarr; y<sub>p</sub> = (2)² &minus; 4(2) + 3 = &minus;1. Jadi titik puncaknya adalah <strong>(2, &minus;1)</strong>.</p>
+                <p><strong>Langkah 4 (Titik Potong Sumbu X):</strong> Faktorkan x² &minus; 4x + 3 = 0 &rArr; (x &minus; 1)(x &minus; 3) = 0, sehingga memotong di <strong>(1, 0)</strong> dan <strong>(3, 0)</strong>.</p>
+              </div>
+            </div>
+
+            <!-- 2. Konsep Dasar & 3. Visualisasi Grafik Otomatis -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="bg-peach/45 rounded-2xl p-4 border border-plum/5 flex flex-col justify-between">
+                <div>
+                  <h4 class="text-xs font-extrabold text-plum mb-1 flex items-center gap-1.5">
+                    <span class="w-5 h-5 rounded-full bg-white text-plum inline-flex items-center justify-center text-[11px]">2</span>
+                    Konsep Dasar yang Dipakai
+                  </h4>
+                  <p id="aiConceptDesc" class="text-xs text-plumLight leading-relaxed">
+                    Karena nilai a = 1 &gt; 0, parabola terbuka ke atas dan titik puncak (2, &minus;1) merupakan titik balik minimum.
+                  </p>
+                </div>
+                <button id="aiOpenMaterialBtn" onclick="openMaterialModal('kuadrat')" class="mt-3 text-xs font-extrabold text-plum underline text-left">
+                  Pelajari bab Fungsi Kuadrat &rarr;
+                </button>
+              </div>
+
+              <div class="bg-softBlue/55 rounded-2xl p-4 border border-plum/5 flex flex-col justify-between">
+                <div>
+                  <h4 class="text-xs font-extrabold text-plum mb-1 flex items-center gap-1.5">
+                    <span class="w-5 h-5 rounded-full bg-white text-plum inline-flex items-center justify-center text-[11px]">3</span>
+                    Visualisasi Grafik Otomatis
+                  </h4>
+                  <p class="text-xs text-plumLight leading-relaxed">
+                    Lihat bentuk kurva dari soal ini langsung di kanvas interaktif GeoGebra.
+                  </p>
+                </div>
+                <button id="aiPlotToLabBtn" onclick="sendSolvedEquationToLab('kuadrat', 1, -4, 3)" class="mt-3 px-4 py-2 rounded-full bg-plum text-white text-xs font-bold hover:bg-plum/90 transition text-center">
+                  Tampilkan di Lab Grafik &#8599;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. LATIHAN SOAL & ALUR BELAJAR ==================== -->
+  <section id="latihan-soal" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Horizontal 3-Step Process Banner -->
+    <div class="bg-[#F5EFEA] rounded-[2rem] p-6 sm:p-8 border border-plum/5 mb-10">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="text-center lg:text-left">
+          <h2 class="text-2xl font-extrabold text-plum leading-tight">Alur Belajar Terarah.<br />Hasil Lebih Maksimal.</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <!-- Step 1 -->
+          <div class="flex items-center gap-3 bg-white px-4 py-3 rounded-2xl shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-peach flex items-center justify-center text-plum">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase text-plumLight">Langkah 1</span>
+              <p class="text-sm font-extrabold text-plum">Pahami Konsep</p>
+            </div>
+          </div>
+
+          <i data-lucide="arrow-right" class="w-5 h-5 text-plumLight hidden sm:block"></i>
+
+          <!-- Step 2 -->
+          <div class="flex items-center gap-3 bg-white px-4 py-3 rounded-2xl shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-lavender flex items-center justify-center text-plum">
+              <i data-lucide="sliders" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase text-plumLight">Langkah 2</span>
+              <p class="text-sm font-extrabold text-plum">Ubah Grafik</p>
+            </div>
+          </div>
+
+          <i data-lucide="arrow-right" class="w-5 h-5 text-plumLight hidden sm:block"></i>
+
+          <!-- Step 3 -->
+          <div class="flex items-center gap-3 bg-white px-4 py-3 rounded-2xl shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-softBlue flex items-center justify-center text-plum">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase text-plumLight">Langkah 3</span>
+              <p class="text-sm font-extrabold text-plum">Uji Pemahaman</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Mini Quiz Container -->
+    <div class="bg-white rounded-[2.25rem] p-6 sm:p-10 shadow-soft border border-plum/5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-plum/10">
+        <div>
+          <h3 class="text-2xl font-extrabold text-plum">Mini Kuis Interaktif</h3>
+          <p class="text-sm text-plumLight">Pilih tingkat kesulitan dan uji pemahamanmu mengenai fungsi linier &amp; kuadrat.</p>
+        </div>
+
+        <!-- Difficulty Filter & Score Pill -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex bg-cream p-1 rounded-full border border-plum/10">
+            <button onclick="filterQuiz('Semua')" class="quiz-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-plum text-white transition">Semua</button>
+            <button onclick="filterQuiz('Mudah')" class="quiz-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-plumLight hover:text-plum transition">Mudah</button>
+            <button onclick="filterQuiz('Sedang')" class="quiz-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-plumLight hover:text-plum transition">Sedang</button>
+            <button onclick="filterQuiz('HOTS')" class="quiz-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-plumLight hover:text-plum transition">HOTS</button>
+          </div>
+          <div class="px-4 py-2 rounded-full bg-pastelYellow text-plum text-xs font-extrabold">
+            Skor: <span id="quizScoreDisplay">0</span> / <span id="quizTotalDisplay">6</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Questions Grid -->
+      <div id="quizContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. PROGRES BELAJAR SAYA ==================== -->
+  <section id="progres-belajar" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-white rounded-[2.25rem] p-6 sm:p-10 shadow-soft border border-plum/5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-plum/10">
+        <div>
+          <span class="px-3.5 py-1 rounded-full bg-pastelYellow text-plum font-bold text-xs inline-flex items-center gap-1.5">
+            <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Pelacakan Pencapaian Otomatis
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-plum mt-2">Progres Belajar Saya</h2>
+          <p class="text-sm text-plumLight mt-1">
+            Setiap aktivitas belajar yang kamu selesaikan tersimpan otomatis di perangkat ini.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="learnerRankBadge" class="px-4 py-2 rounded-full bg-lavender text-plum text-xs font-extrabold flex items-center gap-2">
+            <i data-lucide="medal" class="w-4 h-4 text-amber-600"></i>
+            <span>Status: Pemula Semangat</span>
+          </div>
+          <button onclick="requestResetProgress()" class="px-4 py-2 rounded-full bg-cream hover:bg-rose-100 text-plumLight hover:text-rose-700 border border-plum/10 text-xs font-bold transition flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            Reset Progres
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Confirmation Banner for Reset (No window.confirm used) -->
+      <div id="resetConfirmBanner" class="hidden mt-5 bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm font-bold text-rose-900">
+          Yakin ingin mengatur ulang seluruh progres belajar dan jawaban kuis menjadi 0%?
+        </p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="cancelResetProgress()" class="px-4 py-2 rounded-full bg-white text-plum text-xs font-bold border border-plum/10">
+            Batal
+          </button>
+          <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+            Ya, Reset Sekarang
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Progress Overview + Checklist Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-center">
+        <!-- Left: Circular / Summary Progress Card -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-peach/55 via-cream to-lavender/55 rounded-3xl p-6 sm:p-7 border border-plum/5 text-center space-y-4">
+          <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
+            <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#FFFFFF" stroke-width="11" />
+              <circle id="progressRingCircle" cx="60" cy="60" r="50" fill="none" stroke="#2D1E2F" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="transition-all duration-700" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="overallProgressPercent" class="text-3xl font-display font-extrabold text-plum">0%</span>
+              <span class="text-[11px] font-bold text-plumLight">Tuntas</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 id="progressHeadline" class="text-lg font-extrabold text-plum">Mulai Langkah Pertamamu!</h3>
+            <p id="progressSubtext" class="text-xs text-plumLight mt-1 leading-relaxed">
+              Selesaikan 5 misi belajar di samping untuk meraih gelar <strong>Master Fungsi</strong>.
+            </p>
+          </div>
+
+          <!-- Mini Stats -->
+          <div class="grid grid-cols-2 gap-2.5 pt-2">
+            <div class="bg-white/85 rounded-2xl p-3 border border-plum/5">
+              <p class="text-[11px] text-plumLight font-semibold">Misi Selesai</p>
+              <p id="missionsCompletedCount" class="text-base font-extrabold text-plum">0 / 5</p>
+            </div>
+            <div class="bg-white/85 rounded-2xl p-3 border border-plum/5">
+              <p class="text-[11px] text-plumLight font-semibold">Kuis Dijawab</p>
+              <p id="quizAnsweredCount" class="text-base font-extrabold text-plum">0 / 6</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 5 Interactive Achievement Checklist Items -->
+        <div class="lg:col-span-7 space-y-3" id="progressChecklistContainer">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
+    <div class="footer-gradient rounded-[2.25rem] p-8 sm:p-12 border border-white/70 shadow-soft relative overflow-hidden">
+      <!-- Decorative 3D Geometric Shapes -->
+      <div class="hidden sm:flex items-end gap-3 absolute right-10 bottom-20 opacity-90 pointer-events-none">
+        <div class="w-10 h-10 rounded-full bg-gold shadow-sm"></div>
+        <div class="w-20 h-12 rounded-t-full bg-[#C8B6E8]"></div>
+        <div class="w-16 h-9 rounded-t-full bg-[#E8D5C8]"></div>
+      </div>
+
+      <div class="max-w-lg space-y-5 relative z-10">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-plum leading-tight">
+          Siap menaklukkan matematika hari ini?
+        </h2>
+        <p class="text-sm sm:text-base text-plumLight">
+          Mulai eksplorasi grafik tanpa batas, pahami konsep dasarnya, dan selesaikan latihan soal bersama <strong>studyara_</strong>.
+        </p>
+        <div>
+          <a href="#latihan-soal" class="inline-block px-7 py-3.5 rounded-full bg-gold hover:bg-goldHover text-plum font-bold text-sm shadow-sm transition-transform hover:-translate-y-0.5">
+            Mulai Latihan
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="mt-12 pt-6 border-t border-plum/10 flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-xl bg-white flex items-center justify-center text-plum font-bold text-xs shadow-sm">f</div>
+          <span class="font-display font-extrabold text-lg text-plum">studyara<span class="text-amber-500">_</span></span>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6 text-xs font-bold text-plumLight">
+          <button onclick="openMaterialModal('linier')" class="hover:text-plum">Fungsi Linier</button>
+          <button onclick="openMaterialModal('kuadrat')" class="hover:text-plum">Fungsi Kuadrat</button>
+          <a href="#lab-grafik" class="hover:text-plum">Lab GeoGebra</a>
+          <a href="#tanya-soal" class="hover:text-plum">AI Solver</a>
+          <a href="#progres-belajar" class="hover:text-plum">Progres Belajar</a>
+        </div>
+
+        <div class="flex items-center gap-3 text-plum">
+          <a href="#materi" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/70 hover:bg-white flex items-center justify-center transition">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#lab-grafik" aria-label="Youtube" class="w-8 h-8 rounded-full bg-white/70 hover:bg-white flex items-center justify-center transition">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+          </a>
+          <a href="#latihan-soal" aria-label="Globe" class="w-8 h-8 rounded-full bg-white/70 hover:bg-white flex items-center justify-center transition">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL MATERI LENGKAP ==================== -->
+  <div id="materialModal" class="fixed inset-0 z-50 hidden bg-plum/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-plum/10 relative">
+      <button onclick="closeMaterialModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-cream hover:bg-peach flex items-center justify-center text-plum transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modalBodyContent" class="space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+    document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+    // ==================== 0. LEARNING PROGRESS TRACKER (PERSISTENT) ====================
+    const STORAGE_KEY = 'studyara_learning_progress_v1';
+    const defaultProgress = {
+      readLinier: false,
+      readKuadrat: false,
+      exploredLab: false,
+      usedAI: false,
+      quizAnswers: {} // { qId: selectedOptionIndex }
+    };
+
+    let progressState = loadProgressState();
+
+    function loadProgressState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...defaultProgress,
+            ...parsed,
+            quizAnswers: parsed.quizAnswers || {}
+          };
+        }
+      } catch (e) {
+        console.warn('Gagal membaca localStorage:', e);
+      }
+      return { ...defaultProgress, quizAnswers: {} };
+    }
+
+    function saveProgressState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState));
+      } catch (e) {
+        console.warn('Gagal menyimpan localStorage:', e);
+      }
+    }
+
+    function markActivityComplete(key) {
+      if (!progressState[key]) {
+        progressState[key] = true;
+        saveProgressState();
+        updateProgressUI();
+      }
+    }
+
+    function requestResetProgress() {
+      document.getElementById('resetConfirmBanner').classList.remove('hidden');
+    }
+
+    function cancelResetProgress() {
+      document.getElementById('resetConfirmBanner').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      progressState = { ...defaultProgress, quizAnswers: {} };
+      userAnswers = {};
+      saveProgressState();
+      cancelResetProgress();
+      updateQuizScore();
+      renderQuiz();
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const totalQuizQuestions = quizBank.length;
+      const answeredCount = Object.keys(progressState.quizAnswers).length;
+      const allQuizDone = answeredCount >= totalQuizQuestions;
+
+      const missions = [
+        {
+          id: 'readLinier',
+          done: progressState.readLinier,
+          title: 'Membaca Materi Fungsi Linier',
+          desc: 'Pahami gradien m, konstanta c, dan hubungan dua garis.',
+          actionLabel: 'Buka Materi',
+          actionFn: "openMaterialModal('linier')",
+          colorBg: 'bg-peach/60'
+        },
+        {
+          id: 'readKuadrat',
+          done: progressState.readKuadrat,
+          title: 'Membaca Materi Fungsi Kuadrat',
+          desc: 'Pelajari parabola, titik puncak (xₚ, yₚ), dan diskriminan D.',
+          actionLabel: 'Buka Materi',
+          actionFn: "openMaterialModal('kuadrat')",
+          colorBg: 'bg-lavender/60'
+        },
+        {
+          id: 'exploredLab',
+          done: progressState.exploredLab,
+          title: 'Bereksperimen di Lab Grafik GeoGebra',
+          desc: 'Ubah koefisien atau gunakan preset simulasi grafik.',
+          actionLabel: 'Ke Lab Grafik',
+          actionFn: "document.getElementById('lab-grafik').scrollIntoView({ behavior: 'smooth' })",
+          colorBg: 'bg-pastelYellow/70'
+        },
+        {
+          id: 'usedAI',
+          done: progressState.usedAI,
+          title: 'Mencoba Tanya Soal & Analisis AI',
+          desc: 'Ketik pertanyaan atau jalankan contoh soal matematika.',
+          actionLabel: 'Tanya AI',
+          actionFn: "document.getElementById('tanya-soal').scrollIntoView({ behavior: 'smooth' })",
+          colorBg: 'bg-softBlue/70'
+        },
+        {
+          id: 'allQuiz',
+          done: allQuizDone,
+          title: `Menyelesaikan Semua Soal Mini Kuis (${answeredCount}/${totalQuizQuestions})`,
+          desc: 'Jawab seluruh soal latihan dari tingkat Mudah hingga HOTS.',
+          actionLabel: 'Kerjakan Kuis',
+          actionFn: "document.getElementById('latihan-soal').scrollIntoView({ behavior: 'smooth' })",
+          colorBg: 'bg-emerald-100/70'
+        }
+      ];
+
+      const completedMissions = missions.filter(m => m.done).length;
+      const percent = Math.round((completedMissions / missions.length) * 100);
+
+      // Update Navbar pill
+      document.getElementById('navProgressPercent').textContent = `${percent}%`;
+      document.getElementById('navProgressBar').style.width = `${percent}%`;
+
+      // Update Card "Selesai" badges
+      document.getElementById('badgeDoneLinier').classList.toggle('hidden', !progressState.readLinier);
+      document.getElementById('badgeDoneKuadrat').classList.toggle('hidden', !progressState.readKuadrat);
+      document.getElementById('badgeDoneLab').classList.toggle('hidden', !progressState.exploredLab);
+
+      // Update Ring & Summary Metrics
+      const circumference = 314.16;
+      const offset = circumference - (percent / 100) * circumference;
+      document.getElementById('progressRingCircle').style.strokeDashoffset = offset;
+      document.getElementById('overallProgressPercent').textContent = `${percent}%`;
+      document.getElementById('missionsCompletedCount').textContent = `${completedMissions} / ${missions.length}`;
+      document.getElementById('quizAnsweredCount').textContent = `${answeredCount} / ${totalQuizQuestions}`;
+
+      // Rank Badge & Motivational Headline
+      const rankBadgeEl = document.getElementById('learnerRankBadge');
+      const headlineEl = document.getElementById('progressHeadline');
+      const subtextEl = document.getElementById('progressSubtext');
+
+      if (percent === 100) {
+        rankBadgeEl.innerHTML = `<i data-lucide="crown" class="w-4 h-4 text-amber-600"></i><span>Status: Master Fungsi</span>`;
+        headlineEl.textContent = 'Luar Biasa! Semua Misi Tuntas!';
+        subtextEl.innerHTML = 'Kamu telah menguasai materi, simulasi grafik, AI solver, serta seluruh latihan soal.';
+      } else if (percent >= 60) {
+        rankBadgeEl.innerHTML = `<i data-lucide="compass" class="w-4 h-4 text-emerald-700"></i><span>Status: Penjelajah Grafik</span>`;
+        headlineEl.textContent = 'Sedikit Lagi Menuju Master!';
+        subtextEl.innerHTML = `Kamu sudah menuntaskan <strong>${completedMissions} dari 5</strong> misi belajar. Teruskan!`;
+      } else if (percent > 0) {
+        rankBadgeEl.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i><span>Status: Pembelajar Aktif</span>`;
+        headlineEl.textContent = 'Awal yang Bagus!';
+        subtextEl.innerHTML = `Kamu telah menyelesaikan <strong>${completedMissions} misi</strong>. Lanjutkan ke misi berikutnya.`;
+      } else {
+        rankBadgeEl.innerHTML = `<i data-lucide="medal" class="w-4 h-4 text-amber-600"></i><span>Status: Pemula Semangat</span>`;
+        headlineEl.textContent = 'Mulai Langkah Pertamamu!';
+        subtextEl.innerHTML = 'Selesaikan 5 misi belajar di samping untuk meraih gelar <strong>Master Fungsi</strong>.';
+      }
+
+      // Render Checklist
+      const checklistContainer = document.getElementById('progressChecklistContainer');
+      checklistContainer.innerHTML = missions.map(m => `
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl border transition ${m.done ? 'bg-emerald-50/60 border-emerald-200' : 'bg-cream border-plum/5'}">
+          <div class="flex items-center gap-3.5">
+            <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-xs ${m.done ? 'bg-emerald-600 text-white' : m.colorBg + ' text-plum'}">
+              ${m.done ? '✓' : '•'}
+            </div>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold ${m.done ? 'text-emerald-950' : 'text-plum'}">${m.title}</p>
+              <p class="text-[11px] sm:text-xs text-plumLight">${m.desc}</p>
+            </div>
+          </div>
+          ${m.done
+            ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold shrink-0">Tuntas</span>`
+            : `<button onclick="${m.actionFn}" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gold text-plum border border-plum/10 text-xs font-bold transition shrink-0">${m.actionLabel}</button>`
+          }
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // ==================== 1. MATERIAL MODAL CONTENT ====================
+    const materialsData = {
+      linier: {
+        badge: 'Bab 1 • Fungsi Linier',
+        badgeBg: 'bg-peach',
+        title: 'Memahami Fungsi Linier & Persamaan Garis Lurus',
+        formula: 'f(x) = mx + c',
+        sections: [
+          {
+            heading: '1. Apa itu Fungsi Linier?',
+            body: 'Fungsi linier adalah fungsi dengan pangkat tertinggi variabel <strong>x</strong> adalah satu. Jika digambarkan pada bidang koordinat Kartesius, grafiknya selalu berbentuk <strong>garis lurus</strong>.'
+          },
+          {
+            heading: '2. Makna Gradien (m) & Konstanta (c)',
+            body: '• <strong>Gradien (m):</strong> Menentukan kemiringan garis dengan rumus m = <span class="math-frac"><span>y<sub>2</sub> &minus; y<sub>1</sub></span><span>x<sub>2</sub> &minus; x<sub>1</sub></span></span>. Jika m &gt; 0 garis condong naik ke kanan; jika m &lt; 0 garis turun ke kanan; jika m = 0 garis mendatar.<br>• <strong>Konstanta (c):</strong> Merupakan titik potong garis terhadap sumbu-y, yaitu di titik <strong>(0, c)</strong>.'
+          },
+          {
+            heading: '3. Hubungan Dua Garis Lurus',
+            body: '• <strong>Sejajar:</strong> Memiliki gradien yang sama (m<sub>1</sub> = m<sub>2</sub>).<br>• <strong>Tegak Lurus:</strong> Hasil kali kedua gradiennya sama dengan &minus;1 (m<sub>1</sub> &times; m<sub>2</sub> = &minus;1).'
+          }
+        ],
+        presetAction: "sendSolvedEquationToLab('linier', 1, 2, 1); closeMaterialModal();"
+      },
+      kuadrat: {
+        badge: 'Bab 2 • Fungsi Kuadrat',
+        badgeBg: 'bg-lavender',
+        title: 'Memahami Fungsi Kuadrat & Grafik Parabola',
+        formula: 'f(x) = ax² + bx + c, dengan a &ne; 0',
+        sections: [
+          {
+            heading: '1. Bentuk Kurva Parabola (Nilai a)',
+            body: '• Jika <strong>a &gt; 0</strong>, parabola terbuka ke atas (memiliki nilai balik minimum).<br>• Jika <strong>a &lt; 0</strong>, parabola terbuka ke bawah (memiliki nilai balik maksimum).'
+          },
+          {
+            heading: '2. Sumbu Simetri & Titik Puncak (Vertex)',
+            body: 'Titik puncak (x<sub>p</sub>, y<sub>p</sub>) adalah titik belok tertinggi atau terendah pada parabola. Cara mencarinya:<br>• <strong>Langkah 1 — Cari Sumbu Simetri (x<sub>p</sub>):</strong> Gunakan rumus x<sub>p</sub> = &minus;<span class="math-frac"><span>b</span><span>2a</span></span>.<br>• <strong>Langkah 2 — Cari Nilai Optimum (y<sub>p</sub>):</strong> Substitusikan nilai x<sub>p</sub> kembali ke fungsi y<sub>p</sub> = f(x<sub>p</sub>) = a(x<sub>p</sub>)² + b(x<sub>p</sub>) + c, atau gunakan rumus diskriminan y<sub>p</sub> = &minus;<span class="math-frac"><span>D</span><span>4a</span></span> dengan D = b² &minus; 4ac.<br>• <strong>Contoh:</strong> Untuk f(x) = x² &minus; 4x + 3, didapat x<sub>p</sub> = &minus;<span class="math-frac"><span>&minus;4</span><span>2(1)</span></span> = 2 dan y<sub>p</sub> = (2)² &minus; 4(2) + 3 = &minus;1, sehingga titik puncaknya adalah <strong>(2, &minus;1)</strong>.'
+          },
+          {
+            heading: '3. Peran Diskriminan (D = b² &minus; 4ac)',
+            body: '• <strong>D &gt; 0:</strong> Grafik memotong sumbu-x di dua titik berbeda.<br>• <strong>D = 0:</strong> Grafik menyinggung sumbu-x di tepat satu titik.<br>• <strong>D &lt; 0:</strong> Grafik tidak memotong sumbu-x (definit positif/negatif).'
+          }
+        ],
+        presetAction: "sendSolvedEquationToLab('kuadrat', 1, -2, -3); closeMaterialModal();"
+      }
+    };
+
+    function openMaterialModal(type) {
+      const data = materialsData[type];
+      const modal = document.getElementById('materialModal');
+      const body = document.getElementById('modalBodyContent');
+
+      // Record reading progress
+      if (type === 'linier') markActivityComplete('readLinier');
+      if (type === 'kuadrat') markActivityComplete('readKuadrat');
+
+      body.innerHTML = `
+        <span class="px-3.5 py-1 rounded-full ${data.badgeBg} text-plum text-xs font-bold">${data.badge}</span>
+        <h3 class="text-2xl font-extrabold text-plum">${data.title}</h3>
+        <div class="bg-cream rounded-2xl p-4 text-center font-extrabold text-lg text-plum border border-plum/5">
+          ${data.formula}
+        </div>
+        <div class="space-y-4">
+          ${data.sections.map(s => `
+            <div class="bg-white rounded-2xl p-4 border border-plum/10">
+              <h4 class="font-extrabold text-sm text-plum mb-1.5">${s.heading}</h4>
+              <p class="text-xs sm:text-sm text-plumLight leading-relaxed">${s.body}</p>
+            </div>
+          `).join('')}
+        </div>
+        <div class="pt-2 flex justify-end gap-3">
+          <button onclick="closeMaterialModal()" class="px-5 py-2.5 rounded-full bg-cream text-plum font-bold text-xs">Tutup</button>
+          <button onclick="${data.presetAction}" class="px-6 py-2.5 rounded-full bg-gold hover:bg-goldHover text-plum font-bold text-xs shadow-sm">
+            Simulasikan di Lab Grafik &rarr;
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeMaterialModal() {
+      document.getElementById('materialModal').classList.add('hidden');
+    }
+
+    // ==================== 2. LAB GRAFIK (GEOGEBRA + CANVAS FALLBACK) ====================
+    let graphMode = 'linier';
+    let ggbApi = null;
+    let ggbReady = false;
+    let showIntersectionExtra = false;
+
+    function initGeoGebra() {
+      const statusDot = document.getElementById('ggbStatusDot');
+      const statusText = document.getElementById('ggbStatusText');
+
+      try {
+        if (typeof GGBApplet !== 'undefined') {
+          const params = {
+            appName: 'graphing',
+            width: 750,
+            height: 430,
+            showToolBar: false,
+            showAlgebraInput: true,
+            showMenuBar: false,
+            enableRightClick: false,
+            showResetIcon: true,
+            language: 'id',
+            appletOnLoad: function (api) {
+              ggbApi = api;
+              ggbReady = true;
+              statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+              statusText.textContent = 'GeoGebra Terhubung';
+              updateGraphParameters(false);
+            }
+          };
+          const applet = new GGBApplet(params, true);
+          applet.inject('ggb-element');
+
+          setTimeout(() => {
+            if (!ggbReady) enableFallbackCanvas();
+          }, 5000);
+        } else {
+          enableFallbackCanvas();
+        }
+      } catch (e) {
+        enableFallbackCanvas();
+      }
+    }
+
+    function enableFallbackCanvas() {
+      document.getElementById('ggb-element').classList.add('hidden');
+      document.getElementById('fallbackCanvasWrapper').classList.remove('hidden');
+      document.getElementById('ggbStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-sky-500';
+      document.getElementById('ggbStatusText').textContent = 'Kanvas Grafik Aktif';
+      drawFallbackCanvas();
+    }
+
+    function setGraphMode(mode, isUserAction = true) {
+      graphMode = mode;
+      showIntersectionExtra = false;
+      const btnLin = document.getElementById('btnModeLinier');
+      const btnKua = document.getElementById('btnModeKuadrat');
+      const sliderA = document.getElementById('sliderAGroup');
+      const labelB = document.getElementById('labelB');
+      const vertexPanel = document.getElementById('vertexExplanationPanel');
+
+      if (mode === 'linier') {
+        btnLin.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-gold text-plum shadow-sm transition';
+        btnKua.className = 'py-2 px-3 rounded-xl text-xs font-bold text-plumLight hover:text-plum transition';
+        sliderA.classList.add('hidden');
+        vertexPanel.classList.add('hidden');
+        labelB.innerHTML = 'Gradien <em>m</em> (Kemiringan)';
+      } else {
+        btnKua.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-gold text-plum shadow-sm transition';
+        btnLin.className = 'py-2 px-3 rounded-xl text-xs font-bold text-plumLight hover:text-plum transition';
+        sliderA.classList.remove('hidden');
+        vertexPanel.classList.remove('hidden');
+        labelB.innerHTML = 'Koefisien <em>b</em> (Geser Horizontal)';
+      }
+
+      if (isUserAction) markActivityComplete('exploredLab');
+      updateGraphParameters(isUserAction);
+    }
+
+    function syncFromSlider(param, isUserAction = true) {
+      const sliderVal = document.getElementById(`input${param}`).value;
+      document.getElementById(`num${param}`).value = sliderVal;
+      if (isUserAction) markActivityComplete('exploredLab');
+      updateGraphParameters(isUserAction);
+    }
+
+    function syncFromNumberInput(param, isUserAction = true) {
+      const numInput = document.getElementById(`num${param}`);
+      const slider = document.getElementById(`input${param}`);
+      const parsed = parseFloat(numInput.value);
+
+      if (!isNaN(parsed)) {
+        const min = parseFloat(slider.min);
+        const max = parseFloat(slider.max);
+        slider.value = Math.min(Math.max(parsed, min), max);
+        if (isUserAction) markActivityComplete('exploredLab');
+        updateGraphParameters(isUserAction);
+      }
+    }
+
+    function formatNum(n) {
+      if (Object.is(n, -0)) return '0';
+      return Number.isInteger(n) ? n.toString() : parseFloat(n.toFixed(4)).toString();
+    }
+
+    function formatSignedNum(n) {
+      return n < 0 ? `&minus;${formatNum(Math.abs(n))}` : formatNum(n);
+    }
+
+    function updateGraphParameters() {
+      const rawA = parseFloat(document.getElementById('numA').value);
+      const rawB = parseFloat(document.getElementById('numB').value);
+      const rawC = parseFloat(document.getElementById('numC').value);
+
+      const a = isNaN(rawA) ? 1 : rawA;
+      const b = isNaN(rawB) ? 0 : rawB;
+      const c = isNaN(rawC) ? 0 : rawC;
+
+      const formulaEl = document.getElementById('activeFormulaDisplay');
+      const insightEl = document.getElementById('activeInsightDisplay');
+
+      let ggbExpr = '';
+      let viewBounds = { xmin: -8, xmax: 8, ymin: -8, ymax: 8 };
+
+      if (graphMode === 'linier') {
+        const signC = c >= 0 ? `+ ${formatNum(c)}` : `&minus; ${formatNum(Math.abs(c))}`;
+        formulaEl.innerHTML = `f(x) = ${formatSignedNum(b)}x ${signC}`;
+        ggbExpr = `f(x) = (${b})*x + (${c})`;
+
+        if (b > 0) insightEl.innerHTML = `Gradien m = ${formatSignedNum(b)} (&gt; 0): garis naik ke kanan, memotong sumbu-y di (0, ${formatSignedNum(c)}).`;
+        else if (b < 0) insightEl.innerHTML = `Gradien m = ${formatSignedNum(b)} (&lt; 0): garis turun ke kanan, memotong sumbu-y di (0, ${formatSignedNum(c)}).`;
+        else insightEl.innerHTML = `Gradien m = 0: garis horizontal sejajar sumbu-x pada y = ${formatSignedNum(c)}.`;
+
+        const xIntercept = b !== 0 ? -c / b : 0;
+        const span = Math.max(8, Math.ceil(Math.max(Math.abs(c), Math.abs(xIntercept)) * 1.4));
+        viewBounds = { xmin: -span, xmax: span, ymin: -span, ymax: span };
+      } else {
+        const effectiveA = a === 0 ? 0.0001 : a;
+        const signB = b >= 0 ? `+ ${formatNum(b)}x` : `&minus; ${formatNum(Math.abs(b))}x`;
+        const signC = c >= 0 ? `+ ${formatNum(c)}` : `&minus; ${formatNum(Math.abs(c))}`;
+        formulaEl.innerHTML = `f(x) = ${formatSignedNum(a)}x² ${signB} ${signC}`;
+        ggbExpr = `f(x) = (${effectiveA})*x^2 + (${b})*x + (${c})`;
+
+        const xp = -b / (2 * effectiveA);
+        const D = b * b - 4 * effectiveA * c;
+        const yp = effectiveA * xp * xp + b * xp + c;
+        const arah = effectiveA > 0 ? 'terbuka ke atas' : 'terbuka ke bawah';
+
+        insightEl.innerHTML = a === 0
+          ? 'Catatan: Jika a = 0, fungsi berubah menjadi garis lurus (linier).'
+          : `Parabola ${arah} dengan titik puncak di (${formatSignedNum(xp)}, ${formatSignedNum(yp)}).`;
+
+        updateVertexExplanation(effectiveA, b, c, xp, yp, D, a === 0);
+
+        const maxExtentX = Math.max(8, Math.ceil(Math.abs(xp) * 1.8 + 4));
+        const maxExtentY = Math.max(8, Math.ceil(Math.max(Math.abs(yp), Math.abs(c)) * 1.5 + 4));
+        const halfSpan = Math.max(maxExtentX, maxExtentY);
+        viewBounds = {
+          xmin: Math.floor(xp - halfSpan),
+          xmax: Math.ceil(xp + halfSpan),
+          ymin: Math.floor(yp - halfSpan),
+          ymax: Math.ceil(yp + halfSpan)
+        };
+      }
+
+      if (ggbReady && ggbApi) {
+        try {
+          ggbApi.evalCommand(ggbExpr);
+          ggbApi.setColor('f', 126, 91, 239);
+          ggbApi.setLineThickness('f', 5);
+
+          if (graphMode === 'kuadrat' && a !== 0) {
+            const xp = -b / (2 * a);
+            const yp = a * xp * xp + b * xp + c;
+            ggbApi.evalCommand(`Puncak = (${xp}, ${yp})`);
+            ggbApi.setColor('Puncak', 235, 165, 35);
+            ggbApi.setPointSize('Puncak', 6);
+            ggbApi.evalCommand(`SumbuSimetri: x = ${xp}`);
+            ggbApi.setColor('SumbuSimetri', 167, 139, 250);
+            ggbApi.setLineStyle('SumbuSimetri', 1);
+          } else {
+            if (ggbApi.exists('Puncak')) ggbApi.deleteObject('Puncak');
+            if (ggbApi.exists('SumbuSimetri')) ggbApi.deleteObject('SumbuSimetri');
+          }
+
+          if (showIntersectionExtra) {
+            ggbApi.evalCommand('g(x) = x + 1');
+            ggbApi.setColor('g', 224, 109, 109);
+            ggbApi.evalCommand('A = Intersect(f, g)');
+          } else if (ggbApi.exists('g')) {
+            ggbApi.deleteObject('g');
+            if (ggbApi.exists('A')) ggbApi.deleteObject('A');
+          }
+
+          ggbApi.setCoordSystem(viewBounds.xmin, viewBounds.xmax, viewBounds.ymin, viewBounds.ymax);
+        } catch (err) {
+          console.warn('GeoGebra update error:', err);
+        }
+      }
+
+      if (!document.getElementById('fallbackCanvasWrapper').classList.contains('hidden')) {
+        drawFallbackCanvas(viewBounds);
+      }
+    }
+
+    function updateVertexExplanation(a, b, c, xp, yp, D, isZeroA) {
+      const badgeEl = document.getElementById('vertexTypeBadge');
+      const stepsEl = document.getElementById('vertexStepsContent');
+      const summaryEl = document.getElementById('vertexSummaryBox');
+
+      if (isZeroA) {
+        badgeEl.className = 'px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold';
+        badgeEl.textContent = 'Bukan Parabola (a = 0)';
+        stepsEl.innerHTML = `
+          <div class="md:col-span-2 bg-white rounded-2xl p-4 border border-plum/5 text-plumLight">
+            Nilai <strong>a = 0</strong> membuat suku ax² hilang sehingga fungsinya menjadi linier dan tidak memiliki titik puncak. Masukkan nilai <strong>a &ne; 0</strong> (positif atau negatif).
+          </div>
+        `;
+        summaryEl.innerHTML = `<span class="text-xs font-bold text-plum">Silakan ubah koefisien a menjadi angka selain 0.</span>`;
+        return;
+      }
+
+      const isMin = a > 0;
+      badgeEl.className = isMin
+        ? 'px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold'
+        : 'px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-900 text-xs font-extrabold';
+      badgeEl.textContent = isMin ? 'Titik Balik Minimum (a > 0)' : 'Titik Balik Maksimum (a < 0)';
+
+      const fA = formatSignedNum(a);
+      const fB = formatSignedNum(b);
+      const fC = formatSignedNum(c);
+      const fXp = formatSignedNum(xp);
+      const fYp = formatSignedNum(yp);
+      const fD = formatSignedNum(D);
+      const twoA = formatSignedNum(2 * a);
+      const fourA = formatSignedNum(4 * a);
+
+      stepsEl.innerHTML = `
+        <div class="bg-white rounded-2xl p-4 border border-plum/5 space-y-2">
+          <p class="font-extrabold text-plum">1. Cari Sumbu Simetri (x<sub>p</sub>)</p>
+          <p class="text-plumLight">Gunakan rumus x<sub>p</sub> = &minus;<span class="math-frac"><span>b</span><span>2a</span></span> dengan a = ${fA} dan b = ${fB}:</p>
+          <div class="bg-cream rounded-xl px-3.5 py-2.5 font-bold text-plum overflow-x-auto">
+            x<sub>p</sub> = &minus;<span class="math-frac"><span>${fB}</span><span>2(${fA})</span></span> = &minus;<span class="math-frac"><span>${fB}</span><span>${twoA}</span></span> = <strong>${fXp}</strong>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-plum/5 space-y-2">
+          <p class="font-extrabold text-plum">2. Cari Nilai Optimum (y<sub>p</sub>)</p>
+          <p class="text-plumLight">Substitusikan x<sub>p</sub> = ${fXp} ke f(x) (atau via y<sub>p</sub> = &minus;<span class="math-frac"><span>D</span><span>4a</span></span>):</p>
+          <div class="bg-cream rounded-xl px-3.5 py-2.5 font-bold text-plum overflow-x-auto">
+            y<sub>p</sub> = ${fA}(${fXp})² + (${fB})(${fXp}) + (${fC}) = <strong>${fYp}</strong>
+          </div>
+          <p class="text-[11px] text-plumLight">Cek diskriminan: D = (${fB})² &minus; 4(${fA})(${fC}) = ${fD} &rArr; y<sub>p</sub> = &minus;<span class="math-frac"><span>${fD}</span><span>${fourA}</span></span> = ${fYp}.</p>
+        </div>
+      `;
+
+      summaryEl.innerHTML = `
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-plumLight">Koordinat Titik Puncak (x<sub>p</sub>, y<sub>p</sub>)</p>
+          <p class="text-base sm:text-lg font-extrabold text-plum mt-0.5">
+            Puncak = (${fXp}, ${fYp})
+          </p>
+        </div>
+        <p class="text-xs text-plumLight max-w-md">
+          Karena a = ${fA} ${isMin ? '&gt; 0' : '&lt; 0'}, parabola terbuka ke <strong>${isMin ? 'atas' : 'bawah'}</strong> sehingga (${fXp}, ${fYp}) adalah <strong>${isMin ? 'titik terendah (minimum)' : 'titik tertinggi (maksimum)'}</strong>.
+        </p>
+      `;
+    }
+
+    function setInputsBoth(a, b, c, isUserAction = true) {
+      document.getElementById('numA').value = a;
+      document.getElementById('numB').value = b;
+      document.getElementById('numC').value = c;
+      syncFromNumberInput('A', isUserAction);
+      syncFromNumberInput('B', isUserAction);
+      syncFromNumberInput('C', isUserAction);
+    }
+
+    function applyPreset(presetType) {
+      markActivityComplete('exploredLab');
+      if (presetType === 'gradien') {
+        setGraphMode('linier', true);
+        setInputsBoth(1, -2, 3, true);
+      } else if (presetType === 'puncak') {
+        setGraphMode('kuadrat', true);
+        setInputsBoth(1, -4, 3, true);
+      } else if (presetType === 'perpotongan') {
+        setGraphMode('kuadrat', true);
+        setInputsBoth(1, -1, -1, true);
+        showIntersectionExtra = true;
+        updateGraphParameters();
+        document.getElementById('activeInsightDisplay').textContent = 'Menampilkan perpotongan parabola f(x) dengan garis g(x) = x + 1.';
+      }
+    }
+
+    function sendSolvedEquationToLab(mode, a, b, c) {
+      setGraphMode(mode, true);
+      setInputsBoth(a, b, c, true);
+      document.getElementById('lab-grafik').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Fallback HTML5 Cartesian Plotter
+    function drawFallbackCanvas(bounds) {
+      const canvas = document.getElementById('fallbackGraphCanvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 650;
+      canvas.height = (rect.height - 36) || 380;
+
+      const rawA = parseFloat(document.getElementById('numA').value);
+      const rawB = parseFloat(document.getElementById('numB').value);
+      const rawC = parseFloat(document.getElementById('numC').value);
+      const a = isNaN(rawA) ? 1 : (rawA === 0 ? 0.0001 : rawA);
+      const b = isNaN(rawB) ? 0 : rawB;
+      const c = isNaN(rawC) ? 0 : rawC;
+
+      if (!bounds) {
+        const xp = graphMode === 'kuadrat' ? -b / (2 * a) : 0;
+        const yp = graphMode === 'kuadrat' ? a * xp * xp + b * xp + c : c;
+        const halfSpan = Math.max(8, Math.ceil(Math.max(Math.abs(xp), Math.abs(yp), Math.abs(c)) * 1.5 + 4));
+        bounds = {
+          xmin: Math.floor(xp - halfSpan),
+          xmax: Math.ceil(xp + halfSpan),
+          ymin: Math.floor(yp - halfSpan),
+          ymax: Math.ceil(yp + halfSpan)
+        };
+      }
+
+      const rangeBadge = document.getElementById('canvasRangeBadge');
+      if (rangeBadge) {
+        rangeBadge.textContent = `Rentang X: [${bounds.xmin}, ${bounds.xmax}] • Y: [${bounds.ymin}, ${bounds.ymax}]`;
+      }
+
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      const xRange = bounds.xmax - bounds.xmin || 16;
+      const yRange = bounds.ymax - bounds.ymin || 16;
+      const scale = Math.min(w / xRange, h / yRange);
+      const midX = (bounds.xmin + bounds.xmax) / 2;
+      const midY = (bounds.ymin + bounds.ymax) / 2;
+
+      const toPxX = (x) => w / 2 + (x - midX) * scale;
+      const toPxY = (y) => h / 2 - (y - midY) * scale;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const rawStep = Math.max(xRange, yRange) / 12;
+      const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+      const norm = rawStep / mag;
+      const step = norm < 1.5 ? mag : norm < 3.5 ? 2 * mag : norm < 7.5 ? 5 * mag : 10 * mag;
+
+      ctx.strokeStyle = '#F0EAEF';
+      ctx.lineWidth = 1;
+      const startX = Math.floor((midX - w / (2 * scale)) / step) * step;
+      const endX = Math.ceil((midX + w / (2 * scale)) / step) * step;
+      for (let gx = startX; gx <= endX; gx += step) {
+        const px = toPxX(gx);
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, h);
+        ctx.stroke();
+      }
+
+      const startY = Math.floor((midY - h / (2 * scale)) / step) * step;
+      const endY = Math.ceil((midY + h / (2 * scale)) / step) * step;
+      for (let gy = startY; gy <= endY; gy += step) {
+        const py = toPxY(gy);
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(w, py);
+        ctx.stroke();
+      }
+
+      const originX = toPxX(0);
+      const originY = toPxY(0);
+      ctx.strokeStyle = '#2D1E2F';
+      ctx.lineWidth = 1.8;
+      if (originY >= 0 && originY <= h) {
+        ctx.beginPath();
+        ctx.moveTo(0, originY);
+        ctx.lineTo(w, originY);
+        ctx.stroke();
+      }
+      if (originX >= 0 && originX <= w) {
+        ctx.beginPath();
+        ctx.moveTo(originX, 0);
+        ctx.lineTo(originX, h);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#5A465C';
+      ctx.font = '11px Plus Jakarta Sans';
+      const labelYPos = Math.min(Math.max(originY + 14, 14), h - 6);
+      const labelXPos = Math.min(Math.max(originX + 6, 6), w - 34);
+      for (let gx = startX; gx <= endX; gx += step) {
+        if (Math.abs(gx) > 1e-9) {
+          ctx.fillText(formatNum(gx), toPxX(gx) - 6, labelYPos);
+        }
+      }
+      for (let gy = startY; gy <= endY; gy += step) {
+        if (Math.abs(gy) > 1e-9) {
+          ctx.fillText(formatNum(gy), labelXPos, toPxY(gy) + 4);
+        }
+      }
+
+      ctx.strokeStyle = '#7E5BEF';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let px = 0; px <= w; px += 2) {
+        const x = midX + (px - w / 2) / scale;
+        const y = graphMode === 'linier' ? (b * x + c) : (a * x * x + b * x + c);
+        const py = toPxY(y);
+        if (px === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      if (graphMode === 'kuadrat' && rawA !== 0) {
+        const xp = -b / (2 * a);
+        const yp = a * xp * xp + b * xp + c;
+        const vPxX = toPxX(xp);
+        const vPxY = toPxY(yp);
+
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = '#A78BFA';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(vPxX, 0);
+        ctx.lineTo(vPxX, h);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#F4C95D';
+        ctx.strokeStyle = '#2D1E2F';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(vPxX, vPxY, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#2D1E2F';
+        ctx.font = 'bold 11px Plus Jakarta Sans';
+        ctx.fillText(`Puncak (${formatNum(xp)}, ${formatNum(yp)})`, vPxX + 10, vPxY - 8);
+      }
+
+      if (showIntersectionExtra) {
+        ctx.strokeStyle = '#E06D6D';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        for (let px = 0; px <= w; px += 4) {
+          const x = midX + (px - w / 2) / scale;
+          const y = x + 1;
+          const py = toPxY(y);
+          if (px === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+    }
+
+    // ==================== 3. AI PENJELAS SOAL (TEKS) ====================
+    const sampleAISolutions = {
+      kuadrat: {
+        questionText: 'Tentukan titik puncak & pembuat nol dari f(x) = x² - 4x + 3',
+        title: 'Soal: Tentukan titik puncak &amp; pembuat nol dari f(x) = x² &minus; 4x + 3',
+        badge: 'Konsep: Fungsi Kuadrat',
+        steps: `
+          <p><strong>Langkah 1 (Identifikasi Koefisien):</strong> Dari f(x) = x² &minus; 4x + 3, diperoleh a = 1, b = &minus;4, dan c = 3.</p>
+          <p><strong>Langkah 2 (Sumbu Simetri x<sub>p</sub>):</strong> Gunakan rumus x<sub>p</sub> = &minus;<span class="math-frac"><span>b</span><span>2a</span></span> = &minus;<span class="math-frac"><span>&minus;4</span><span>2(1)</span></span> = 2.</p>
+          <p><strong>Langkah 3 (Nilai Optimum y<sub>p</sub>):</strong> Substitusikan x = 2 &rarr; y<sub>p</sub> = (2)² &minus; 4(2) + 3 = &minus;1. Jadi titik puncaknya adalah <strong>(2, &minus;1)</strong>.</p>
+          <p><strong>Langkah 4 (Titik Potong Sumbu X):</strong> Faktorkan x² &minus; 4x + 3 = 0 &rArr; (x &minus; 1)(x &minus; 3) = 0, sehingga memotong di <strong>(1, 0)</strong> dan <strong>(3, 0)</strong>.</p>
+        `,
+        concept: 'Karena nilai a = 1 &gt; 0, parabola terbuka ke atas dan titik puncak (2, &minus;1) merupakan titik balik minimum.',
+        materialType: 'kuadrat',
+        plotCmd: "sendSolvedEquationToLab('kuadrat', 1, -4, 3)"
+      },
+      linier: {
+        questionText: 'Tentukan persamaan garis yang melalui titik (1, 3) dan bergradien m = 2',
+        title: 'Soal: Tentukan persamaan garis yang melalui titik (1, 3) dan bergradien m = 2',
+        badge: 'Konsep: Fungsi Linier',
+        steps: `
+          <p><strong>Langkah 1 (Rumus Persamaan Garis):</strong> Gunakan rumus y &minus; y<sub>1</sub> = m(x &minus; x<sub>1</sub>).</p>
+          <p><strong>Langkah 2 (Substitusi Titik &amp; Gradien):</strong> Masukkan (x<sub>1</sub>, y<sub>1</sub>) = (1, 3) dan m = 2 &rarr; y &minus; 3 = 2(x &minus; 1).</p>
+          <p><strong>Langkah 3 (Sederhanakan):</strong> y &minus; 3 = 2x &minus; 2 &rArr; y = 2x + 1.</p>
+          <p><strong>Kesimpulan:</strong> Persamaan fungsi liniernya adalah <strong>f(x) = 2x + 1</strong> dengan titik potong sumbu-y di (0, 1).</p>
+        `,
+        concept: 'Gradien m = 2 berarti setiap kenaikan 1 satuan pada sumbu-x akan menaikkan nilai y sebesar 2 satuan.',
+        materialType: 'linier',
+        plotCmd: "sendSolvedEquationToLab('linier', 1, 2, 1)"
+      }
+    };
+
+    function renderAIResult(data) {
+      const loading = document.getElementById('aiLoadingState');
+      const content = document.getElementById('aiResultContent');
+
+      markActivityComplete('usedAI');
+      content.classList.add('hidden');
+      loading.classList.remove('hidden');
+
+      setTimeout(() => {
+        loading.classList.add('hidden');
+        content.classList.remove('hidden');
+
+        document.getElementById('aiDetectedTitle').innerHTML = data.title;
+        document.getElementById('aiConceptBadge').textContent = data.badge;
+        document.getElementById('aiStepsList').innerHTML = data.steps;
+        document.getElementById('aiConceptDesc').innerHTML = data.concept;
+        document.getElementById('aiOpenMaterialBtn').setAttribute('onclick', `openMaterialModal('${data.materialType}')`);
+        document.getElementById('aiPlotToLabBtn').setAttribute('onclick', data.plotCmd);
+      }, 650);
+    }
+
+    function loadSampleProblem(type) {
+      const sample = sampleAISolutions[type];
+      document.getElementById('manualProblemInput').value = sample.questionText;
+      renderAIResult(sample);
+    }
+
+    function parseAndSolveQuadratic(expr) {
+      const cleaned = expr.replace(/\s+/g, '').replace(/²/g, '^2');
+      const rhs = cleaned.includes('=') ? cleaned.split('=')[1] : cleaned;
+      const quadMatch = rhs.match(/^([+-]?\d*\.?\d*)x\^2([+-]\d*\.?\d*x)?([+-]\d+\.?\d*)?$/i);
+      if (!quadMatch) return null;
+
+      const parseCoeff = (str, defaultOne = true) => {
+        if (!str || str === '+') return defaultOne ? 1 : 0;
+        if (str === '-') return defaultOne ? -1 : 0;
+        return parseFloat(str);
+      };
+
+      const a = parseCoeff(quadMatch[1], true);
+      const b = quadMatch[2] ? parseCoeff(quadMatch[2].replace(/x/i, ''), true) : 0;
+      const c = quadMatch[3] ? parseFloat(quadMatch[3]) : 0;
+      if (isNaN(a) || a === 0 || isNaN(b) || isNaN(c)) return null;
+
+      const xp = -b / (2 * a);
+      const yp = a * xp * xp + b * xp + c;
+      const D = b * b - 4 * a * c;
+      const fA = formatSignedNum(a);
+      const fB = formatSignedNum(b);
+      const fC = formatSignedNum(c);
+      const fXp = formatSignedNum(xp);
+      const fYp = formatSignedNum(yp);
+      const fD = formatSignedNum(D);
+      const arah = a > 0 ? 'terbuka ke atas' : 'terbuka ke bawah';
+      const jenisPuncak = a > 0 ? 'titik balik minimum' : 'titik balik maksimum';
+
+      let akarStep = '';
+      if (D > 0) {
+        const x1 = (-b + Math.sqrt(D)) / (2 * a);
+        const x2 = (-b - Math.sqrt(D)) / (2 * a);
+        akarStep = `<p><strong>Langkah 4 (Titik Potong Sumbu X):</strong> Karena D = ${fD} &gt; 0, grafik memotong sumbu-x di <strong>(${formatSignedNum(x1)}, 0)</strong> dan <strong>(${formatSignedNum(x2)}, 0)</strong>.</p>`;
+      } else if (D === 0) {
+        akarStep = `<p><strong>Langkah 4 (Titik Potong Sumbu X):</strong> Karena D = 0, grafik menyinggung sumbu-x di satu titik yaitu <strong>(${fXp}, 0)</strong>.</p>`;
+      } else {
+        akarStep = `<p><strong>Langkah 4 (Titik Potong Sumbu X):</strong> Karena D = ${fD} &lt; 0, grafik tidak memotong sumbu-x.</p>`;
+      }
+
+      const prettyRhs = rhs.replace(/\^2/g, '²').replace(/-/g, ' &minus; ').replace(/\+/g, ' + ');
+
+      return {
+        title: `Soal: Analisis fungsi kuadrat ${prettyRhs}`,
+        badge: 'Konsep: Fungsi Kuadrat',
+        steps: `
+          <p><strong>Langkah 1 (Identifikasi Koefisien):</strong> Diperoleh a = ${fA}, b = ${fB}, dan c = ${fC}.</p>
+          <p><strong>Langkah 2 (Sumbu Simetri x<sub>p</sub>):</strong> Gunakan x<sub>p</sub> = &minus;<span class="math-frac"><span>b</span><span>2a</span></span> = &minus;<span class="math-frac"><span>${fB}</span><span>2(${fA})</span></span> = ${fXp}.</p>
+          <p><strong>Langkah 3 (Nilai Optimum y<sub>p</sub>):</strong> Substitusi x = ${fXp} &rarr; y<sub>p</sub> = ${fA}(${fXp})² + (${fB})(${fXp}) + (${fC}) = ${fYp}. Titik puncaknya adalah <strong>(${fXp}, ${fYp})</strong>.</p>
+          ${akarStep}
+        `,
+        concept: `Karena nilai a = ${fA} ${a > 0 ? '&gt; 0' : '&lt; 0'}, parabola ${arah} dan titik puncak (${fXp}, ${fYp}) merupakan ${jenisPuncak}.`,
+        materialType: 'kuadrat',
+        plotCmd: `sendSolvedEquationToLab('kuadrat', ${a}, ${b}, ${c})`
+      };
+    }
+
+    function parseAndSolveLinear(expr) {
+      const cleaned = expr.replace(/\s+/g, '');
+      const rhs = cleaned.includes('=') ? cleaned.split('=')[1] : cleaned;
+      const linMatch = rhs.match(/^([+-]?\d*\.?\d*)x([+-]\d+\.?\d*)?$/i);
+      if (!linMatch) return null;
+
+      const rawM = linMatch[1];
+      const m = (!rawM || rawM === '+') ? 1 : (rawM === '-' ? -1 : parseFloat(rawM));
+      const c = linMatch[2] ? parseFloat(linMatch[2]) : 0;
+      if (isNaN(m) || isNaN(c)) return null;
+
+      const fM = formatSignedNum(m);
+      const fC = formatSignedNum(c);
+      const xInt = m !== 0 ? formatSignedNum(-c / m) : 'tidak ada';
+      const prettyRhs = rhs.replace(/-/g, ' &minus; ').replace(/\+/g, ' + ');
+
+      return {
+        title: `Soal: Analisis fungsi linier ${prettyRhs}`,
+        badge: 'Konsep: Fungsi Linier',
+        steps: `
+          <p><strong>Langkah 1 (Bentuk Umum f(x) = mx + c):</strong> Diperoleh gradien m = ${fM} dan konstanta c = ${fC}.</p>
+          <p><strong>Langkah 2 (Titik Potong Sumbu Y):</strong> Saat x = 0, nilai y = ${fC}, sehingga memotong sumbu-y di <strong>(0, ${fC})</strong>.</p>
+          <p><strong>Langkah 3 (Titik Potong Sumbu X):</strong> Saat y = 0 &rArr; ${fM}x + (${fC}) = 0 &rArr; x = ${xInt}.</p>
+        `,
+        concept: `Gradien m = ${fM} menunjukkan bahwa setiap kenaikan 1 satuan pada sumbu-x mengubah nilai y sebesar ${fM} satuan.`,
+        materialType: 'linier',
+        plotCmd: `sendSolvedEquationToLab('linier', 1, ${m}, ${c})`
+      };
+    }
+
+    function solveManualProblem() {
+      const inputEl = document.getElementById('manualProblemInput');
+      const input = inputEl.value.trim();
+      if (!input) {
+        inputEl.focus();
+        return;
+      }
+
+      const parsedQuad = parseAndSolveQuadratic(input);
+      if (parsedQuad) {
+        renderAIResult(parsedQuad);
+        return;
+      }
+
+      const parsedLin = parseAndSolveLinear(input);
+      if (parsedLin) {
+        renderAIResult(parsedLin);
+        return;
+      }
+
+      const isQuadratic = input.includes('^2') || input.includes('²') || input.toLowerCase().includes('puncak') || input.toLowerCase().includes('kuadrat') || input.toLowerCase().includes('parabola');
+      if (isQuadratic) {
+        const custom = { ...sampleAISolutions.kuadrat, title: `Soal: ${input}` };
+        renderAIResult(custom);
+      } else {
+        const custom = { ...sampleAISolutions.linier, title: `Soal: ${input}` };
+        renderAIResult(custom);
+      }
+    }
+
+    // ==================== 4. MINI KUIS INTERAKTIF ====================
+    const quizBank = [
+      {
+        id: 1,
+        level: 'Mudah',
+        topic: 'Fungsi Linier',
+        question: 'Diketahui fungsi linier f(x) = 3x &minus; 6. Titik potong grafik tersebut terhadap sumbu-y adalah...',
+        options: ['(0, 3)', '(0, &minus;6)', '(2, 0)', '(&minus;6, 0)'],
+        correctIndex: 1,
+        explanation: 'Titik potong sumbu-y terjadi saat x = 0. Substitusi f(0) = 3(0) &minus; 6 = &minus;6, sehingga titiknya adalah (0, &minus;6).'
+      },
+      {
+        id: 2,
+        level: 'Mudah',
+        topic: 'Fungsi Kuadrat',
+        question: 'Grafik fungsi kuadrat f(x) = &minus;2x² + 4x + 5 memiliki bentuk parabola yang...',
+        options: ['Terbuka ke atas', 'Terbuka ke bawah', 'Berupa garis lurus', 'Tidak memotong sumbu-y'],
+        correctIndex: 1,
+        explanation: 'Karena koefisien a = &minus;2 &lt; 0 (bernilai negatif), maka grafik parabola terbuka ke bawah.'
+      },
+      {
+        id: 3,
+        level: 'Sedang',
+        topic: 'Fungsi Linier',
+        question: 'Gradien garis yang melalui titik A(2, 5) dan B(4, 11) adalah...',
+        options: ['m = 2', 'm = 3', 'm = 4', 'm = &minus;3'],
+        correctIndex: 1,
+        explanation: 'Gunakan rumus gradien: m = <span class="math-frac"><span>y<sub>2</sub> &minus; y<sub>1</sub></span><span>x<sub>2</sub> &minus; x<sub>1</sub></span></span> = <span class="math-frac"><span>11 &minus; 5</span><span>4 &minus; 2</span></span> = <span class="math-frac"><span>6</span><span>2</span></span> = 3.'
+      },
+      {
+        id: 4,
+        level: 'Sedang',
+        topic: 'Fungsi Kuadrat',
+        question: 'Koordinat titik puncak dari fungsi kuadrat f(x) = x² &minus; 6x + 8 adalah...',
+        options: ['(3, &minus;1)', '(&minus;3, 1)', '(3, 1)', '(6, 8)'],
+        correctIndex: 0,
+        explanation: 'Sumbu simetri x<sub>p</sub> = &minus;<span class="math-frac"><span>&minus;6</span><span>2(1)</span></span> = 3. Nilai y<sub>p</sub> = (3)² &minus; 6(3) + 8 = 9 &minus; 18 + 8 = &minus;1. Jadi puncaknya (3, &minus;1).'
+      },
+      {
+        id: 5,
+        level: 'HOTS',
+        topic: 'Fungsi Kuadrat',
+        question: 'Agar grafik f(x) = x² + px + 9 menyinggung sumbu-x di satu titik, nilai p positif yang memenuhi adalah...',
+        options: ['p = 3', 'p = 6', 'p = 9', 'p = 12'],
+        correctIndex: 1,
+        explanation: 'Syarat menyinggung sumbu-x adalah Diskriminan D = 0 &rArr; b² &minus; 4ac = 0 &rArr; p² &minus; 4(1)(9) = 0 &rArr; p² = 36 &rArr; p = 6.'
+      },
+      {
+        id: 6,
+        level: 'HOTS',
+        topic: 'Linier & Kuadrat',
+        question: 'Sebuah bola dilempar ke atas dengan ketinggian h(t) = &minus;5t² + 20t meter. Tinggi maksimum yang dicapai bola adalah...',
+        options: ['10 meter', '15 meter', '20 meter', '25 meter'],
+        correctIndex: 2,
+        explanation: 'Waktu puncak t<sub>p</sub> = &minus;<span class="math-frac"><span>20</span><span>2(&minus;5)</span></span> = 2 detik. Tinggi maksimum h(2) = &minus;5(2)² + 20(2) = &minus;20 + 40 = 20 meter.'
+      }
+    ];
+
+    let currentFilter = 'Semua';
+    let userAnswers = { ...progressState.quizAnswers };
+
+    function filterQuiz(level) {
+      currentFilter = level;
+      document.querySelectorAll('.quiz-filter-btn').forEach(btn => {
+        if (btn.textContent === level) {
+          btn.className = 'quiz-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-plum text-white transition';
+        } else {
+          btn.className = 'quiz-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-plumLight hover:text-plum transition';
+        }
+      });
+      renderQuiz();
+    }
+
+    function answerQuestion(qId, optIndex) {
+      if (userAnswers[qId] !== undefined) return;
+      userAnswers[qId] = optIndex;
+      progressState.quizAnswers[qId] = optIndex;
+      saveProgressState();
+      updateQuizScore();
+      renderQuiz();
+      updateProgressUI();
+    }
+
+    function updateQuizScore() {
+      let score = 0;
+      quizBank.forEach(q => {
+        if (userAnswers[q.id] === q.correctIndex) score++;
+      });
+      document.getElementById('quizScoreDisplay').textContent = score;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const filtered = currentFilter === 'Semua' ? quizBank : quizBank.filter(q => q.level === currentFilter);
+      document.getElementById('quizTotalDisplay').textContent = quizBank.length;
+
+      container.innerHTML = filtered.map((q) => {
+        const answered = userAnswers[q.id] !== undefined;
+        const isCorrect = userAnswers[q.id] === q.correctIndex;
+
+        const levelBadgeColor =
+          q.level === 'Mudah' ? 'bg-softBlue text-plum' :
+          q.level === 'Sedang' ? 'bg-pastelYellow text-plum' : 'bg-peach text-plum';
+
+        return `
+          <div class="bg-cream rounded-3xl p-5 sm:p-6 border border-plum/5 flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-plumLight">Soal #${q.id} • ${q.topic}</span>
+                <span class="px-3 py-0.5 rounded-full text-[11px] font-extrabold ${levelBadgeColor}">${q.level}</span>
+              </div>
+              <p class="text-sm font-bold text-plum leading-relaxed mb-4">${q.question}</p>
+
+              <div class="space-y-2">
+                ${q.options.map((opt, i) => {
+                  let btnStyle = 'bg-white hover:bg-lavender/30 border-plum/10 text-plum';
+                  if (answered) {
+                    if (i === q.correctIndex) {
+                      btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 font-extrabold';
+                    } else if (i === userAnswers[q.id]) {
+                      btnStyle = 'bg-rose-100 border-rose-400 text-rose-950';
+                    } else {
+                      btnStyle = 'bg-white/60 border-plum/5 text-plumLight opacity-70';
+                    }
+                  }
+                  return `
+                    <button onclick="answerQuestion(${q.id}, ${i})" ${answered ? 'disabled' : ''} class="w-full text-left px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold transition flex items-center justify-between ${btnStyle}">
+                      <span>${opt}</span>
+                      ${answered && i === q.correctIndex ? '<span class="text-xs font-bold text-emerald-700">&#10003; Benar</span>' : ''}
+                      ${answered && i === userAnswers[q.id] && i !== q.correctIndex ? '<span class="text-xs font-bold text-rose-700">&#10005;</span>' : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${answered ? `
+              <div class="p-3.5 rounded-2xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-50/90 text-emerald-950 border border-emerald-200' : 'bg-amber-50/90 text-plum border border-amber-200'}">
+                <p class="font-extrabold mb-1">${isCorrect ? 'Tepat Sekali!' : 'Pembahasan:'}</p>
+                <p>${q.explanation}</p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Boot Application on Window Load
+    window.addEventListener('load', () => {
+      updateQuizScore();
+      renderQuiz();
+      updateProgressUI();
+      initGeoGebra();
+    });
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('fallbackCanvasWrapper').classList.contains('hidden')) {
+        drawFallbackCanvas();
+      }
+    });
+  </script>
+</body>
+</html>
